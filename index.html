@@ -70,6 +70,7 @@ tailwind.config = {
         <a href="#inicio" data-i18n="nav_home" class="hover:text-sun-600 transition-colors">Inicio</a>
         <a href="#kristal" data-i18n="nav_kristal" class="hover:text-sun-600 transition-colors">Kristal</a>
         <a href="#clases" data-i18n="nav_classes" class="hover:text-sun-600 transition-colors">Tipos de Yoga</a>
+        <a href="#resenas" data-i18n="nav_reviews" class="hover:text-sun-600 transition-colors">Reseñas</a>
         <a href="#galeria" data-i18n="nav_gallery" class="hover:text-sun-600 transition-colors">Galería</a>
         <a href="#tarifas" data-i18n="nav_prices" class="hover:text-sun-600 transition-colors">Tarifas</a>
         <a href="#reservar" data-i18n="nav_book" class="hover:text-sun-600 transition-colors">Reservar</a>
@@ -93,6 +94,7 @@ tailwind.config = {
     <a href="#inicio" data-i18n="nav_home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Inicio</a>
     <a href="#kristal" data-i18n="nav_kristal" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Kristal</a>
     <a href="#clases" data-i18n="nav_classes" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Tipos de Yoga</a>
+    <a href="#resenas" data-i18n="nav_reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Reseñas</a>
     <a href="#galeria" data-i18n="nav_gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Galería</a>
     <a href="#tarifas" data-i18n="nav_prices" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Tarifas</a>
     <a href="#reservar" data-i18n="nav_book" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Reservar</a>
@@ -119,6 +121,7 @@ tailwind.config = {
           <a href="#reservar" class="w-full sm:w-auto gold-btn text-charcoal-900 font-bold px-8 py-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-base"><i data-lucide="calendar-check" class="w-5 h-5"></i><span data-i18n="hero_cta_book">Reservar mi Clase</span></a>
           <button onclick="openAuthOrProfile()" class="w-full sm:w-auto bg-white hover:bg-sun-100 text-charcoal-900 font-semibold px-7 py-4 rounded-2xl border border-sun-300 shadow-sm flex items-center justify-center gap-2 transition-all"><i data-lucide="activity" class="w-5 h-5 text-sun-600"></i><span data-i18n="hero_cta_plan">Mi Plan Personalizado</span></button>
         </div>
+        <a href="#resenas" id="hero-rating" class="hidden inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-sun-700 transition-colors"></a>
         <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-sun-300/60">
           <div><p data-i18n="stat_1_title" class="font-serif text-2xl font-bold">5 Estilos</p><p data-i18n="stat_1_sub" class="text-xs text-stone-600">Para todas las edades</p></div>
           <div><p class="font-serif text-2xl font-bold">100%</p><p data-i18n="stat_2_sub" class="text-xs text-stone-600">Adaptado a tu cuerpo</p></div>
@@ -137,6 +140,34 @@ tailwind.config = {
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" class="py-16 bg-sun-50 border-b border-sun-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+      <span id="rv-eyebrow" class="text-sun-700 font-bold text-xs uppercase tracking-widest"></span>
+      <h2 id="rv-title" class="font-serif text-3xl sm:text-4xl font-bold"></h2>
+      <div id="rv-summary" class="flex items-center justify-center gap-3 text-stone-700"></div>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7">
+        <div id="rv-list" class="grid sm:grid-cols-2 gap-4"></div>
+        <div class="text-center mt-5"><button type="button" id="rv-more" onclick="showMoreReviews()" class="hidden px-5 py-2.5 rounded-xl bg-white hover:bg-sun-100 border border-sun-300 text-sm font-bold"></button></div>
+      </div>
+      <div class="lg:col-span-5">
+        <form id="rv-form" onsubmit="submitReview(event)" class="bg-white border border-sun-300 rounded-3xl p-6 space-y-4 shadow-sm">
+          <h3 id="rv-form-title" class="font-serif text-xl font-bold"></h3>
+          <div><label id="rv-lbl-rating" class="lbl"></label><div id="rv-stars" class="flex gap-1" role="radiogroup"></div></div>
+          <div><label id="rv-lbl-class" class="lbl"></label><select id="rv-class" class="inp"></select></div>
+          <div><label id="rv-lbl-comment" class="lbl"></label><textarea id="rv-comment" rows="4" maxlength="600" class="inp"></textarea><p id="rv-count" class="text-[11px] text-stone-500 mt-1 text-right">0/600</p></div>
+          <p id="rv-note" class="text-[11px] text-stone-500"></p>
+          <button type="submit" id="rv-submit" class="w-full gold-btn text-charcoal-900 font-bold py-3 rounded-xl text-sm"></button>
+          <button type="button" id="rv-delete" onclick="deleteMyReview()" class="hidden w-full text-xs font-bold text-red-700 hover:underline"></button>
+        </form>
       </div>
     </div>
   </div>
@@ -690,7 +721,7 @@ let currentRecommendedClass = 'Restorative yoga';
 
 const translations = {
 es: {
-nav_home:'Inicio',nav_kristal:'Kristal',nav_classes:'Tipos de Yoga',nav_gallery:'Galería',nav_prices:'Tarifas',nav_book:'Reservar',nav_contact:'Contacto y Redes',nav_area:'Área de Alumnos',nav_hello:'Hola,',modal_close:'Cerrar',
+nav_home:'Inicio',nav_kristal:'Kristal',nav_classes:'Tipos de Yoga',nav_gallery:'Galería',nav_prices:'Tarifas',nav_book:'Reservar',nav_contact:'Contacto y Redes',nav_reviews:'Reseñas',nav_area:'Área de Alumnos',nav_hello:'Hola,',modal_close:'Cerrar',
 hero_badge:'Bienestar, luz y movimiento consciente en Nerja',
 hero_title:'Respira la luz del Mediterráneo y <span class="text-sun-600 italic">transforma tu cuerpo</span>',
 hero_subtitle:'En <strong>JustBreatheNerja</strong> adaptamos el yoga a tu momento vital: Blacklotus yoga, introducción al Ashtanga yoga, yoga restaurativo, yoga en silla y yoga en familia o infantil, en sesiones grupales o privadas.',
@@ -766,7 +797,7 @@ t_slot_past:"Esa clase ya ha pasado.",
 t_timeout:"La conexión tarda demasiado. Inténtalo de nuevo."
 },
 en: {
-nav_home:'Home',nav_kristal:'Kristal',nav_classes:'Yoga Styles',nav_gallery:'Gallery',nav_prices:'Pricing',nav_book:'Book Now',nav_contact:'Contact & Social',nav_area:'Member Area',nav_hello:'Hello,',modal_close:'Close',
+nav_home:'Home',nav_kristal:'Kristal',nav_classes:'Yoga Styles',nav_gallery:'Gallery',nav_prices:'Pricing',nav_book:'Book Now',nav_contact:'Contact & Social',nav_reviews:'Reviews',nav_area:'Member Area',nav_hello:'Hello,',modal_close:'Close',
 hero_badge:'Well-being, sunshine & mindful movement in Nerja',
 hero_title:'Breathe the Mediterranean light and <span class="text-sun-600 italic">transform your body</span>',
 hero_subtitle:'At <strong>JustBreatheNerja</strong> we adapt yoga to your stage of life: Blacklotus yoga, introduction into Ashtanga yoga, restorative yoga, chair yoga, and yoga for families / kids yoga, in group or private sessions.',
@@ -842,7 +873,7 @@ t_slot_past:"That class has already taken place.",
 t_timeout:"The connection is taking too long. Please try again."
 },
 sv: {
-nav_home:'Hem',nav_kristal:'Kristal',nav_classes:'Yogastilar',nav_gallery:'Galleri',nav_prices:'Priser',nav_book:'Boka',nav_contact:'Kontakt & Socialt',nav_area:'Medlemssida',nav_hello:'Hej,',modal_close:'Stäng',
+nav_home:'Hem',nav_kristal:'Kristal',nav_classes:'Yogastilar',nav_gallery:'Galleri',nav_prices:'Priser',nav_book:'Boka',nav_contact:'Kontakt & Socialt',nav_reviews:'Omdömen',nav_area:'Medlemssida',nav_hello:'Hej,',modal_close:'Stäng',
 hero_badge:'Välmående, solljus och medveten rörelse i Nerja',
 hero_title:'Andas in Medelhavets ljus och <span class="text-sun-600 italic">stärk din kropp</span>',
 hero_subtitle:'På <strong>JustBreatheNerja</strong> anpassar vi yogan efter dig: Blacklotus yoga, introduktion till Ashtanga yoga, återhämtande yoga, stolyoga och familje- och barnyoga i grupp eller privat.',
@@ -1053,6 +1084,7 @@ async function requireLogin(msgKey) {
 function clearPassesState() {
   userPasses = []; pendingOrders = [];
   notifs = []; knownNotifIds = new Set(); notifInit = false; renderNotifBadge();
+  resetMyReview();
   renderUserPasses(); renderPendingOrders();
   syncPlanOptionsWithClass(true);
 }
@@ -1074,6 +1106,7 @@ async function refreshPassesFromSupabase() {
   renderUserPasses(); renderPendingOrders();
   syncPlanOptionsWithClass(false);
   loadNotifications();
+  loadReviews();
 }
 
 function renderPendingOrders() {
@@ -1969,6 +2002,235 @@ async function loadNotifications() {
   } catch (e) { console.warn(e); }
 }
 
+// ---- Reseñas y valoraciones ----
+const RV_TXT = {
+ "es": {
+  "eyebrow": "Opiniones",
+  "title": "Lo que dicen nuestras alumnas",
+  "empty": "Aún no hay reseñas. ¡Sé la primera en opinar!",
+  "one": "1 reseña",
+  "many": "{n} reseñas",
+  "form": "Deja tu valoración",
+  "form_edit": "Actualiza tu valoración",
+  "rating": "Tu puntuación *",
+  "cls": "Clase (opcional)",
+  "general": "Valoración general",
+  "comment": "Tu comentario *",
+  "ph": "Cuéntanos cómo fue tu experiencia…",
+  "note": "Tu reseña se publicará en la web con tu nombre y la inicial del apellido. Puedes editarla o borrarla cuando quieras. <button type=\"button\" data-legal=\"privacy\" class=\"underline font-semibold\">Política de privacidad</button>.",
+  "submit": "Publicar reseña",
+  "submit_edit": "Actualizar reseña",
+  "login": "Inicia sesión para opinar",
+  "delete": "Borrar mi reseña",
+  "more": "Ver más reseñas",
+  "thanks": "¡Gracias por tu reseña!",
+  "deleted": "Reseña eliminada",
+  "need_rating": "Elige una puntuación de 1 a 5 estrellas.",
+  "need_comment": "Escribe un comentario (mínimo 5 caracteres).",
+  "need_booking": "Solo pueden dejar reseña las alumnas que han hecho alguna reserva.",
+  "del_q": "¿Eliminar esta reseña?",
+  "mine": "Tu reseña",
+  "star": "{n} de 5 estrellas"
+ },
+ "en": {
+  "eyebrow": "Reviews",
+  "title": "What our students say",
+  "empty": "No reviews yet. Be the first to share your experience!",
+  "one": "1 review",
+  "many": "{n} reviews",
+  "form": "Leave your review",
+  "form_edit": "Update your review",
+  "rating": "Your rating *",
+  "cls": "Class (optional)",
+  "general": "General review",
+  "comment": "Your comment *",
+  "ph": "Tell us about your experience…",
+  "note": "Your review will be published on the website with your first name and surname initial. You can edit or delete it at any time. <button type=\"button\" data-legal=\"privacy\" class=\"underline font-semibold\">Privacy policy</button>.",
+  "submit": "Publish review",
+  "submit_edit": "Update review",
+  "login": "Log in to leave a review",
+  "delete": "Delete my review",
+  "more": "Show more reviews",
+  "thanks": "Thank you for your review!",
+  "deleted": "Review deleted",
+  "need_rating": "Choose a rating from 1 to 5 stars.",
+  "need_comment": "Write a comment (at least 5 characters).",
+  "need_booking": "Only students who have made a booking can leave a review.",
+  "del_q": "Delete this review?",
+  "mine": "Your review",
+  "star": "{n} out of 5 stars"
+ },
+ "sv": {
+  "eyebrow": "Omdömen",
+  "title": "Vad våra elever säger",
+  "empty": "Inga omdömen ännu. Bli först med att dela din upplevelse!",
+  "one": "1 omdöme",
+  "many": "{n} omdömen",
+  "form": "Lämna ditt omdöme",
+  "form_edit": "Uppdatera ditt omdöme",
+  "rating": "Ditt betyg *",
+  "cls": "Klass (valfritt)",
+  "general": "Allmänt omdöme",
+  "comment": "Din kommentar *",
+  "ph": "Berätta om din upplevelse…",
+  "note": "Ditt omdöme publiceras på webbplatsen med ditt förnamn och efternamnets initial. Du kan redigera eller radera det när som helst. <button type=\"button\" data-legal=\"privacy\" class=\"underline font-semibold\">Integritetspolicy</button>.",
+  "submit": "Publicera omdöme",
+  "submit_edit": "Uppdatera omdöme",
+  "login": "Logga in för att lämna omdöme",
+  "delete": "Radera mitt omdöme",
+  "more": "Visa fler omdömen",
+  "thanks": "Tack för ditt omdöme!",
+  "deleted": "Omdömet är raderat",
+  "need_rating": "Välj ett betyg från 1 till 5 stjärnor.",
+  "need_comment": "Skriv en kommentar (minst 5 tecken).",
+  "need_booking": "Bara elever som har gjort en bokning kan lämna omdöme.",
+  "del_q": "Radera detta omdöme?",
+  "mine": "Ditt omdöme",
+  "star": "{n} av 5 stjärnor"
+ }
+};
+const RV = k => (RV_TXT[currentLang] || RV_TXT.es)[k] ?? RV_TXT.es[k] ?? k;
+let reviews = [], rvShown = 6, rvRating = 0, myReview = null, rvPrefilledFor = null;
+
+const starsHtml = (n, cls = 'text-base') => `<span class="${cls} leading-none" aria-label="${escapeHtml(RV('star').replace('{n}', n))}"><span class="text-amber-500">${'★'.repeat(n)}</span><span class="text-stone-300">${'★'.repeat(5 - n)}</span></span>`;
+const rvCountText = n => n === 1 ? RV('one') : RV('many').replace('{n}', n);
+
+function paintStars(v) {
+  document.querySelectorAll('#rv-stars [data-star]').forEach(b => {
+    const on = Number(b.dataset.star) <= v;
+    b.classList.toggle('text-amber-500', on); b.classList.toggle('text-stone-300', !on);
+    b.setAttribute('aria-checked', String(Number(b.dataset.star) === rvRating));
+  });
+}
+function renderStars() {
+  const box = document.getElementById('rv-stars'); if (!box) return;
+  box.innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-star="${i}" role="radio" aria-label="${escapeHtml(RV('star').replace('{n}', i))}" class="text-3xl leading-none transition-transform hover:scale-110 text-stone-300">★</button>`).join('');
+  paintStars(rvRating);
+}
+
+function renderReviews() {
+  const title = document.getElementById('rv-title'); if (!title) return;
+  const u = getStoredUser(), admin = isAdminUser(u);
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set('rv-eyebrow', RV('eyebrow')); set('rv-title', RV('title'));
+  set('rv-form-title', myReview ? RV('form_edit') : RV('form'));
+  set('rv-lbl-rating', RV('rating')); set('rv-lbl-class', RV('cls')); set('rv-lbl-comment', RV('comment'));
+  set('rv-delete', RV('delete')); set('rv-more', RV('more'));
+  set('rv-submit', !u ? RV('login') : myReview ? RV('submit_edit') : RV('submit'));
+  document.getElementById('rv-note').innerHTML = RV('note');
+  document.getElementById('rv-comment').placeholder = RV('ph');
+  document.getElementById('rv-delete').classList.toggle('hidden', !myReview);
+
+  // selector de clase (conserva la elección)
+  const sel = document.getElementById('rv-class');
+  const prev = sel.dataset.pending !== undefined ? sel.dataset.pending : sel.value; delete sel.dataset.pending;
+  sel.innerHTML = `<option value="">${escapeHtml(RV('general'))}</option>` + Object.entries(CLASS_KEY).map(([k, key]) => `<option value="${escapeHtml(k)}">${escapeHtml(T(key))}</option>`).join('');
+  sel.value = prev || '';
+  renderStars();
+
+  // resumen y lista
+  const n = reviews.length, avg = n ? reviews.reduce((a, r) => a + r.rating, 0) / n : 0;
+  document.getElementById('rv-summary').innerHTML = n
+    ? `${starsHtml(Math.round(avg), 'text-2xl')}<span class="font-serif text-2xl font-bold text-charcoal-900">${avg.toFixed(1)}</span><span class="text-sm text-stone-500">· ${escapeHtml(rvCountText(n))}</span>` : '';
+  const hero = document.getElementById('hero-rating');
+  if (hero) { hero.classList.toggle('hidden', !n); hero.innerHTML = n ? `${starsHtml(Math.round(avg), 'text-lg')}<span>${avg.toFixed(1)} · ${escapeHtml(rvCountText(n))}</span>` : ''; }
+  const loc = LOCALES[currentLang] || 'es-ES';
+  document.getElementById('rv-list').innerHTML = n ? reviews.slice(0, rvShown).map(r => {
+    const mine = u?.id && r.user_id === u.id;
+    const cls = CLASS_KEY[r.class_name] ? T(CLASS_KEY[r.class_name]) : '';
+    return `<article class="bg-white border border-sun-200 rounded-2xl p-5 shadow-sm flex flex-col gap-3 ${mine ? 'ring-2 ring-sun-400' : ''}">
+      <div class="flex items-center justify-between gap-2">${starsHtml(r.rating)}${admin ? `<button type="button" onclick="deleteReview(${Number(r.id)})" class="text-[11px] font-bold text-red-700 hover:underline" aria-label="Delete">✕</button>` : ''}</div>
+      <p class="text-sm text-stone-700 leading-relaxed whitespace-pre-line">${escapeHtml(r.comment)}</p>
+      <div class="mt-auto pt-2 border-t border-sun-100 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500">
+        <span class="font-bold text-charcoal-900">${escapeHtml(r.author_name)}</span>
+        ${mine ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-semibold">${escapeHtml(RV('mine'))}</span>` : ''}
+        ${cls ? `<span class="px-2 py-0.5 rounded-full bg-sun-100 text-sun-900 font-semibold">${escapeHtml(cls)}</span>` : ''}
+        <span>· ${escapeHtml(new Date(r.created_at).toLocaleDateString(loc, { month: 'long', year: 'numeric' }))}</span>
+      </div></article>`;
+  }).join('') : `<p class="sm:col-span-2 text-center text-sm text-stone-500 bg-white border border-sun-200 rounded-2xl p-6">${escapeHtml(RV('empty'))}</p>`;
+  document.getElementById('rv-more').classList.toggle('hidden', n <= rvShown);
+}
+
+function resetMyReview() {
+  if (myReview) {
+    myReview = null; rvPrefilledFor = null; rvRating = 0;
+    const c = document.getElementById('rv-comment'); if (c) c.value = '';
+    const k = document.getElementById('rv-class'); if (k) k.dataset.pending = '';
+  }
+  renderReviews();
+}
+
+async function loadReviews() {
+  try {
+    const { data, error } = await withTimeout(sb.from('reviews').select('id,user_id,author_name,rating,comment,class_name,created_at')
+      .order('created_at', { ascending: false }).limit(200));
+    if (error) { console.warn('reviews:', error.message); return; }
+    reviews = data || [];
+    const uid = getStoredUser()?.id;
+    myReview = uid ? (reviews.find(r => r.user_id === uid) || null) : null;
+    if (myReview && rvPrefilledFor !== myReview.id) {   // rellena el formulario con su reseña para poder editarla
+      rvPrefilledFor = myReview.id; rvRating = myReview.rating;
+      document.getElementById('rv-comment').value = myReview.comment;
+      document.getElementById('rv-class').dataset.pending = myReview.class_name || '';
+      document.getElementById('rv-count').textContent = `${myReview.comment.length}/600`;
+    }
+    renderReviews();
+  } catch (e) { console.warn(e); }
+}
+
+async function submitReview(ev) {
+  ev.preventDefault();
+  const u = await getActiveSessionUser();
+  if (!u?.id) { showToast(RV('login')); openAuthOrProfile(); return; }
+  const comment = document.getElementById('rv-comment').value.trim();
+  const cls = document.getElementById('rv-class').value || null;
+  if (!rvRating) return showToast(RV('need_rating'));
+  if (comment.length < 5) return showToast(RV('need_comment'));
+  const btn = ev.submitter; if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const parts = String(u.name || '').trim().split(/\s+/).filter(Boolean);
+    const author = ((parts[0] || 'Alumna') + (parts[1] ? ' ' + parts[1][0].toUpperCase() + '.' : '')).slice(0, 60);
+    const row = { author_name: author, rating: rvRating, comment: comment.slice(0, 600), class_name: cls };
+    const res = myReview
+      ? await withTimeout(sb.from('reviews').update({ ...row, updated_at: new Date().toISOString() }).eq('id', myReview.id))
+      : await withTimeout(sb.from('reviews').insert({ ...row, user_id: u.id }));
+    if (res.error) {
+      console.error(res.error);
+      showToast(/row-level security|violates/i.test(res.error.message || '') ? RV('need_booking') : T('t_error') + res.error.message);
+      return;
+    }
+    showToast(RV('thanks'));
+    await loadReviews();
+  } catch (e) {
+    console.error(e); showToast(T('t_error') + (e?.message || T('t_conn')));
+  } finally {
+    if (btn) btn.disabled = false;
+    renderReviews();
+  }
+}
+
+async function deleteReview(id) {
+  if (!confirm(RV('del_q'))) return;
+  try {
+    const { error } = await withTimeout(sb.from('reviews').delete().eq('id', id));
+    if (error) return showToast(T('t_error') + error.message);
+    if (myReview?.id === id) { myReview = null; rvPrefilledFor = null; rvRating = 0; document.getElementById('rv-comment').value = ''; document.getElementById('rv-count').textContent = '0/600'; }
+    showToast(RV('deleted'));
+    await loadReviews();
+  } catch (e) { console.error(e); showToast(T('t_error') + (e?.message || T('t_conn'))); }
+}
+const deleteMyReview = () => { if (myReview) deleteReview(myReview.id); };
+function showMoreReviews() { rvShown += 6; renderReviews(); }
+
+function initReviews() {
+  const box = document.getElementById('rv-stars');
+  box.addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (b) { rvRating = Number(b.dataset.star); paintStars(rvRating); } });
+  box.addEventListener('mouseover', e => { const b = e.target.closest('[data-star]'); if (b) paintStars(Number(b.dataset.star)); });
+  box.addEventListener('mouseleave', () => paintStars(rvRating));
+  document.getElementById('rv-comment').addEventListener('input', e => { document.getElementById('rv-count').textContent = `${e.target.value.length}/600`; });
+  loadReviews();
+}
+
 // ---- Aviso legal y política de privacidad ----
 // RELLENAR con los datos reales de Kristal antes de publicar:
 const LEGAL = {
@@ -1990,7 +2252,7 @@ es: {
   privacy: { title: 'Política de privacidad', updated: 'Última actualización: diciembre de 2026', sections: [
     ['1. Responsable', `{owner} (NIF/CIF: {nif}), con domicilio en {address}. Contacto: {email} · {phone}.`],
     ['2. Datos que tratamos', `Nombre, teléfono, correo electrónico y contraseña (gestionada de forma segura por el sistema de autenticación); tus reservas, bonos y pagos (método, importe y estado; no guardamos tarjetas ni tu cuenta bancaria); y, si decides facilitarlos, tus datos de perfil corporal (edad, nivel, peso, altura, objetivo y molestias) y las notas que escribas al reservar.`],
-    ['3. Finalidad y base jurídica', `Gestionar tu cuenta, tus reservas, bonos y pagos y comunicarnos contigo sobre ellos (ejecución del contrato, art. 6.1.b RGPD). Los datos de salud se usan solo para adaptar las clases y los tratamos con tu consentimiento expreso (art. 9.2.a RGPD), que puedes retirar en cualquier momento sin que afecte a lo anterior.`],
+    ['3. Finalidad y base jurídica', `Gestionar tu cuenta, tus reservas, bonos y pagos y comunicarnos contigo sobre ellos (ejecución del contrato, art. 6.1.b RGPD). Los datos de salud se usan solo para adaptar las clases y los tratamos con tu consentimiento expreso (art. 9.2.a RGPD), que puedes retirar en cualquier momento sin que afecte a lo anterior. Si publicas una reseña, se mostrará públicamente tu nombre, la inicial del apellido, tu puntuación y tu comentario; la publicas con tu consentimiento (art. 6.1.a RGPD) y puedes editarla o borrarla cuando quieras.`],
     ['4. Destinatarios', `No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por nuestra cuenta: Supabase (base de datos y autenticación), el servicio de alojamiento de la web y el servicio de envío de correos de aviso al titular. Pueden estar fuera del Espacio Económico Europeo, con las garantías previstas en la normativa.`],
     ['5. Conservación', `Mientras mantengas tu cuenta y, después, solo durante los plazos exigidos por la ley. Puedes pedir que eliminemos tu cuenta y tus datos.`],
     ['6. Tus derechos', `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {email}. Si consideras que no tratamos bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).`],
@@ -2008,7 +2270,7 @@ en: {
   privacy: { title: 'Privacy policy', updated: 'Last updated: December 2026', sections: [
     ['1. Controller', `{owner} (Tax ID: {nif}), address: {address}. Contact: {email} · {phone}.`],
     ['2. Data we process', `Name, phone, email and password (handled securely by the authentication system); your bookings, passes and payments (method, amount and status; we do not store cards or your bank account); and, if you choose to provide them, your body profile (age, level, weight, height, goal and discomfort) and any notes you write when booking.`],
-    ['3. Purpose and legal basis', `To manage your account, bookings, passes and payments and to contact you about them (performance of a contract, Art. 6(1)(b) GDPR). Health data is used only to adapt the classes and is processed with your explicit consent (Art. 9(2)(a) GDPR), which you can withdraw at any time without affecting what happened before.`],
+    ['3. Purpose and legal basis', `To manage your account, bookings, passes and payments and to contact you about them (performance of a contract, Art. 6(1)(b) GDPR). Health data is used only to adapt the classes and is processed with your explicit consent (Art. 9(2)(a) GDPR), which you can withdraw at any time without affecting what happened before. If you publish a review, your first name, surname initial, rating and comment will be shown publicly; you publish it with your consent (Art. 6(1)(a) GDPR) and can edit or delete it at any time.`],
     ['4. Recipients', `We do not share your data with third parties unless required by law. We use providers that process it on our behalf: Supabase (database and authentication), the website hosting service and the service that sends notification emails to the owner. They may be located outside the European Economic Area, with the safeguards required by law.`],
     ['5. Retention', `While you keep your account and, afterwards, only for the periods required by law. You can ask us to delete your account and data.`],
     ['6. Your rights', `You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to {email}. If you think we are not handling your data properly you can complain to the Spanish Data Protection Agency (www.aepd.es) or your local authority.`],
@@ -2026,7 +2288,7 @@ sv: {
   privacy: { title: 'Integritetspolicy', updated: 'Senast uppdaterad: december 2026', sections: [
     ['1. Personuppgiftsansvarig', `{owner} (nummer: {nif}), adress: {address}. Kontakt: {email} · {phone}.`],
     ['2. Vilka uppgifter vi behandlar', `Namn, telefon, e-post och lösenord (hanteras säkert av inloggningssystemet); dina bokningar, klippkort och betalningar (metod, belopp och status; vi sparar varken kortuppgifter eller ditt bankkonto); samt, om du väljer att lämna dem, din kroppsprofil (ålder, nivå, vikt, längd, mål och besvär) och de anteckningar du skriver vid bokning.`],
-    ['3. Ändamål och rättslig grund', `Att hantera ditt konto, dina bokningar, klippkort och betalningar och att kontakta dig om dem (fullgörande av avtal, art. 6.1 b GDPR). Hälsouppgifter används endast för att anpassa passen och behandlas med ditt uttryckliga samtycke (art. 9.2 a GDPR), som du när som helst kan dra tillbaka utan att det påverkar det som skett tidigare.`],
+    ['3. Ändamål och rättslig grund', `Att hantera ditt konto, dina bokningar, klippkort och betalningar och att kontakta dig om dem (fullgörande av avtal, art. 6.1 b GDPR). Hälsouppgifter används endast för att anpassa passen och behandlas med ditt uttryckliga samtycke (art. 9.2 a GDPR), som du när som helst kan dra tillbaka utan att det påverkar det som skett tidigare. Om du publicerar ett omdöme visas ditt förnamn, efternamnets initial, ditt betyg och din kommentar offentligt; du publicerar det med ditt samtycke (art. 6.1 a GDPR) och kan redigera eller radera det när som helst.`],
     ['4. Mottagare', `Vi lämnar inte ut dina uppgifter till tredje part om vi inte är skyldiga enligt lag. Vi använder leverantörer som behandlar uppgifterna för vår räkning: Supabase (databas och inloggning), webbhotellet och tjänsten som skickar aviseringsmejl till ansvarig. De kan finnas utanför EES, med de skyddsåtgärder som lagen kräver.`],
     ['5. Lagringstid', `Så länge du har ett konto och därefter endast så länge lagen kräver. Du kan be oss radera ditt konto och dina uppgifter.`],
     ['6. Dina rättigheter', `Du kan utöva dina rättigheter (tillgång, rättelse, radering, invändning, begränsning och dataportabilitet) genom att skriva till {email}. Om du anser att vi behandlar dina uppgifter fel kan du klaga hos den spanska dataskyddsmyndigheten AEPD (www.aepd.es) eller hos din nationella myndighet.`],
@@ -2088,6 +2350,7 @@ function updateHeaderAuthState() {
   const n = document.getElementById('nav-auth-text'); const m = document.getElementById('mobile-auth-text');
   if (n) n.textContent = label; if (m) m.textContent = label;
   const bw = document.getElementById('notif-wrap'); if (bw) bw.classList.toggle('hidden', !u || isAdminUser(u));
+  renderReviews();
 }
 
 async function syncUser(session) {
@@ -2289,6 +2552,7 @@ function calculateRecommendations(b) {
 window.addEventListener('DOMContentLoaded', async () => {
   renderGallery();
   loadGalleryPhotos();
+  initReviews();
   renderPayUi();
   renderQr();
   clearPassesState();
