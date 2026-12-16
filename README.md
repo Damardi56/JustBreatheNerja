@@ -17,9 +17,10 @@ HTML, Tailwind CSS (CDN), JavaScript, Supabase (base de datos, autenticación y 
 
 ## Estructura
 
-index.html (toda la web)
-img/ (imagenes) 
-supabase-*.sql (scripts para la base de datos)
+* `index.html` — código web 
+* `img/` — imagenes
+* `supabase-*.sql` — base de datos
+
 
 --------------------------------------------------------------------------------------------
 # JustBreatheNerja
