@@ -20,3 +20,28 @@ HTML, Tailwind CSS (CDN), JavaScript, Supabase (base de datos, autenticación y 
 index.html (toda la web)
 img/ (imagenes) 
 supabase-*.sql (scripts para la base de datos)
+
+--------------------------------------------------------------------------------------------
+# JustBreatheNerja
+
+Booking and class-pass web application for Kristal's yoga studio in Nerja (Málaga, Spain).  
+**Live:** https://www.justbreathenerja.com
+
+## Key Features
+* Booking calendar with 20 spots per class
+* 10-class pass purchases with bank transfer, Bizum, or cash payment options
+* Student area featuring a body profile and recommended plan
+* Admin dashboard for bookings, payment confirmations, and photo gallery management
+* Notifications for students and alerts for Kristal
+* Multilingual support in Spanish, English, and Swedish
+* Legal notice and privacy policy
+
+## Tech Stack
+* HTML, Tailwind CSS (CDN), JavaScript
+* Supabase (database, authentication, and real-time updates)
+* Vercel
+
+## Project Structure
+* `index.html` — full web application
+* `img/` — image assets
+* `supabase-*.sql` — database scripts
