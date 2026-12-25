@@ -30,7 +30,18 @@ tailwind.config = {
 }
 </script>
 <style>
-.sun-gradient{background:linear-gradient(135deg,#FFFDF5 0%,#FEF8E1 50%,#FDEEC0 100%)}
+.sun-gradient{background:linear-gradient(135deg,rgba(255,253,245,.88) 0%,rgba(254,248,225,.84) 50%,rgba(253,238,192,.82) 100%)}
+
+.pastel-yoga-bg{
+  background-color:#FFFDF5;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(251,224,142,.22) 0%, transparent 38%),
+    radial-gradient(circle at 88% 24%, rgba(253,224,233,.22) 0%, transparent 36%),
+    radial-gradient(circle at 78% 82%, rgba(209,250,229,.22) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(42,42)' stroke='%23e7b869' stroke-opacity='.22' stroke-width='1.1'%3E%3Cpath d='M0 14 C-8 4,-14 -4,0 -16 C14 -4,8 4,0 14 Z'/%3E%3Cpath d='M0 14 C-16 10,-22 0,-12 -8 C-4 -2,0 6,0 14 Z' fill='%23fef3c7' fill-opacity='.25'/%3E%3Cpath d='M0 14 C16 10,22 0,12 -8 C4 -2,0 6,0 14 Z' fill='%23fce7f3' fill-opacity='.22'/%3E%3C/g%3E%3Cg transform='translate(136,128)' stroke='%2399c2a2' stroke-opacity='.22' stroke-width='1.1'%3E%3Ccircle cx='0' cy='0' r='16' stroke-dasharray='2 5'/%3E%3Cpath d='M0 -11 C4 -4,4 4,0 11 C-4 4,-4 -4,0 -11 Z' fill='%23d1fae5' fill-opacity='.25'/%3E%3Cpath d='M-11 0 C-4 -4,4 -4,11 0 C4 4,-4 4,-11 0 Z' fill='%23fef9c3' fill-opacity='.22'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed;
+}
+
 .gold-btn{background:linear-gradient(135deg,#F5B318 0%,#D9910B 100%);transition:all .3s ease}
 .gold-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(245,179,24,.45)}
 .gallery-photo{transition:transform .6s cubic-bezier(.16,1,.3,1)}
@@ -51,7 +62,7 @@ tailwind.config = {
 .plan-li{display:flex;align-items:center;gap:.5rem}
 </style>
 </head>
-<body class="bg-sun-50 text-charcoal-900 font-sans antialiased selection:bg-sun-300 selection:text-charcoal-900">
+<body class="pastel-yoga-bg text-charcoal-900 font-sans antialiased selection:bg-sun-300 selection:text-charcoal-900">
 
 <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -70,7 +81,7 @@ tailwind.config = {
         <a href="#inicio" data-i18n="nav_home" class="hover:text-sun-600 transition-colors">Inicio</a>
         <a href="#kristal" data-i18n="nav_kristal" class="hover:text-sun-600 transition-colors">Kristal</a>
         <a href="#clases" data-i18n="nav_classes" class="hover:text-sun-600 transition-colors">Tipos de Yoga</a>
-        <a href="#resenas" data-i18n="nav_reviews" class="hover:text-sun-600 transition-colors">Reseñas</a>
+        <a href="#resenas" data-i18n="nav_reviews" onclick="event.preventDefault(); toggleReviewsDrawer();" class="hover:text-sun-600 transition-colors">Reseñas</a>
         <a href="#galeria" data-i18n="nav_gallery" class="hover:text-sun-600 transition-colors">Galería</a>
         <a href="#tarifas" data-i18n="nav_prices" class="hover:text-sun-600 transition-colors">Tarifas</a>
         <a href="#reservar" data-i18n="nav_book" class="hover:text-sun-600 transition-colors">Reservar</a>
@@ -94,7 +105,7 @@ tailwind.config = {
     <a href="#inicio" data-i18n="nav_home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Inicio</a>
     <a href="#kristal" data-i18n="nav_kristal" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Kristal</a>
     <a href="#clases" data-i18n="nav_classes" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Tipos de Yoga</a>
-    <a href="#resenas" data-i18n="nav_reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Reseñas</a>
+    <a href="#resenas" data-i18n="nav_reviews" onclick="event.preventDefault(); toggleMobileMenu(); toggleReviewsDrawer();" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Reseñas</a>
     <a href="#galeria" data-i18n="nav_gallery" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Galería</a>
     <a href="#tarifas" data-i18n="nav_prices" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Tarifas</a>
     <a href="#reservar" data-i18n="nav_book" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sun-100 font-medium">Reservar</a>
@@ -121,7 +132,7 @@ tailwind.config = {
           <a href="#reservar" class="w-full sm:w-auto gold-btn text-charcoal-900 font-bold px-8 py-4 rounded-2xl shadow-md flex items-center justify-center gap-2 text-base"><i data-lucide="calendar-check" class="w-5 h-5"></i><span data-i18n="hero_cta_book">Reservar mi Clase</span></a>
           <button onclick="openAuthOrProfile()" class="w-full sm:w-auto bg-white hover:bg-sun-100 text-charcoal-900 font-semibold px-7 py-4 rounded-2xl border border-sun-300 shadow-sm flex items-center justify-center gap-2 transition-all"><i data-lucide="activity" class="w-5 h-5 text-sun-600"></i><span data-i18n="hero_cta_plan">Mi Plan Personalizado</span></button>
         </div>
-        <a href="#resenas" id="hero-rating" class="hidden inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-sun-700 transition-colors"></a>
+        <a href="#resenas" id="hero-rating" onclick="event.preventDefault(); toggleReviewsDrawer();" class="hidden inline-flex items-center gap-2 text-sm font-semibold text-stone-700 hover:text-sun-700 transition-colors"></a>
         <div class="grid grid-cols-3 gap-4 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-sun-300/60">
           <div><p data-i18n="stat_1_title" class="font-serif text-2xl font-bold">5 Estilos</p><p data-i18n="stat_1_sub" class="text-xs text-stone-600">Para todas las edades</p></div>
           <div><p class="font-serif text-2xl font-bold">100%</p><p data-i18n="stat_2_sub" class="text-xs text-stone-600">Adaptado a tu cuerpo</p></div>
@@ -145,33 +156,54 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- RESEÑAS -->
-<section id="resenas" class="py-16 bg-sun-50 border-b border-sun-200">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-      <span id="rv-eyebrow" class="text-sun-700 font-bold text-xs uppercase tracking-widest"></span>
-      <h2 id="rv-title" class="font-serif text-3xl sm:text-4xl font-bold"></h2>
-      <div id="rv-summary" class="flex items-center justify-center gap-3 text-stone-700"></div>
+<!-- RESEÑAS DESTACADAS EN LATERAL -->
+<aside id="rv-spotlight" class="hidden xl:flex fixed left-3 top-28 z-30 w-60 flex-col gap-2.5 pointer-events-auto">
+  <div class="bg-white/90 backdrop-blur-md border border-sun-300/80 rounded-2xl p-3.5 shadow-lg space-y-2.5">
+    <div class="flex items-center justify-between">
+      <span id="rv-spot-title" class="text-[10px] font-bold uppercase tracking-widest text-sun-700 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Destacadas</span></span>
+      <button type="button" onclick="toggleReviewsDrawer()" id="rv-spot-open" class="text-[10px] font-bold text-charcoal-900 underline hover:text-sun-700">Ver todas</button>
     </div>
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7">
-        <div id="rv-list" class="grid sm:grid-cols-2 gap-4"></div>
-        <div class="text-center mt-5"><button type="button" id="rv-more" onclick="showMoreReviews()" class="hidden px-5 py-2.5 rounded-xl bg-white hover:bg-sun-100 border border-sun-300 text-sm font-bold"></button></div>
-      </div>
-      <div class="lg:col-span-5">
-        <form id="rv-form" onsubmit="submitReview(event)" class="bg-white border border-sun-300 rounded-3xl p-6 space-y-4 shadow-sm">
-          <h3 id="rv-form-title" class="font-serif text-xl font-bold"></h3>
-          <div><label id="rv-lbl-rating" class="lbl"></label><div id="rv-stars" class="flex gap-1" role="radiogroup"></div></div>
-          <div><label id="rv-lbl-class" class="lbl"></label><select id="rv-class" class="inp"></select></div>
-          <div><label id="rv-lbl-comment" class="lbl"></label><textarea id="rv-comment" rows="4" maxlength="600" class="inp"></textarea><p id="rv-count" class="text-[11px] text-stone-500 mt-1 text-right">0/600</p></div>
-          <p id="rv-note" class="text-[11px] text-stone-500"></p>
-          <button type="submit" id="rv-submit" class="w-full gold-btn text-charcoal-900 font-bold py-3 rounded-xl text-sm"></button>
-          <button type="button" id="rv-delete" onclick="deleteMyReview()" class="hidden w-full text-xs font-bold text-red-700 hover:underline"></button>
-        </form>
-      </div>
-    </div>
+    <div id="rv-spot-list" class="space-y-2"></div>
   </div>
-</section>
+</aside>
+
+<!-- BOTÓN LATERAL DE RESEÑAS -->
+<button type="button" onclick="toggleReviewsDrawer()" id="rv-side-btn"
+  class="fixed right-0 top-1/2 -translate-y-1/2 z-40 bg-charcoal-900 hover:bg-sun-500 text-sun-400 hover:text-charcoal-900 px-2.5 py-4 rounded-l-2xl shadow-xl border border-r-0 border-sun-400/50 transition-all flex flex-col items-center gap-2"
+  aria-label="Abrir reseñas">
+  <i data-lucide="star" class="w-4 h-4"></i>
+  <span id="rv-side-label" class="text-[11px] font-bold uppercase tracking-widest" style="writing-mode: vertical-rl;">Reseñas</span>
+</button>
+
+<!-- PANEL LATERAL DE RESEÑAS -->
+<aside id="resenas"
+  class="fixed top-20 right-0 bottom-0 z-40 w-full max-w-sm bg-sun-50 border-l border-sun-300 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+  <div class="px-5 py-4 bg-sun-100 border-b border-sun-200 flex items-center justify-between">
+    <div>
+      <span id="rv-eyebrow" class="text-sun-700 font-bold text-[10px] uppercase tracking-widest block"></span>
+      <h2 id="rv-title" class="font-serif text-lg font-bold leading-tight"></h2>
+    </div>
+    <button type="button" onclick="toggleReviewsDrawer()" class="p-2 rounded-xl bg-white hover:bg-sun-200 border border-sun-300" aria-label="Cerrar reseñas">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+  <div class="p-4 overflow-y-auto flex-1 space-y-4">
+    <div id="rv-summary" class="flex items-center justify-center gap-2 text-stone-700 text-sm"></div>
+    <div id="rv-list" class="space-y-3"></div>
+    <div class="text-center">
+      <button type="button" id="rv-more" onclick="showMoreReviews()" class="hidden px-4 py-2 rounded-xl bg-white hover:bg-sun-100 border border-sun-300 text-xs font-bold"></button>
+    </div>
+    <form id="rv-form" onsubmit="submitReview(event)" class="bg-white border border-sun-300 rounded-2xl p-4 space-y-3 shadow-sm">
+      <h3 id="rv-form-title" class="font-serif text-base font-bold"></h3>
+      <div><label id="rv-lbl-rating" class="lbl !text-[10px] !mb-1"></label><div id="rv-stars" class="flex gap-1" role="radiogroup"></div></div>
+      <div><label id="rv-lbl-class" class="lbl !text-[10px] !mb-1"></label><select id="rv-class" class="inp inp-sm"></select></div>
+      <div><label id="rv-lbl-comment" class="lbl !text-[10px] !mb-1"></label><textarea id="rv-comment" rows="3" maxlength="600" class="inp inp-sm"></textarea><p id="rv-count" class="text-[10px] text-stone-500 mt-1 text-right">0/600</p></div>
+      <p id="rv-note" class="text-[10px] text-stone-500"></p>
+      <button type="submit" id="rv-submit" class="w-full gold-btn text-charcoal-900 font-bold py-2.5 rounded-xl text-xs"></button>
+      <button type="button" id="rv-delete" onclick="deleteMyReview()" class="hidden w-full text-[11px] font-bold text-red-700 hover:underline"></button>
+    </form>
+  </div>
+</aside>
 
 <!-- SOBRE KRISTAL -->
 <section id="kristal" class="py-20 bg-white">
@@ -418,6 +450,17 @@ tailwind.config = {
             </select></div>
         </div>
         <div id="pay-method-wrap"><label id="book-pay-label" class="lbl">Método de pago *</label><select id="book-pay" class="inp font-medium"></select></div>
+        <div id="group-size-wrap" class="hidden bg-sun-100/70 border border-sun-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="sm:w-48">
+            <label for="book-group-size" data-i18n="grp_lbl_size" class="lbl !mb-1.5">Número de personas *</label>
+            <input type="number" id="book-group-size" min="2" max="20" value="2" oninput="updateGroupTotal()" onchange="updateGroupTotal()" class="inp inp-sm font-bold text-center">
+          </div>
+          <div class="text-left sm:text-right">
+            <p data-i18n="grp_total_lbl" class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Precio total a abonar</p>
+            <p id="book-group-total" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900">20€</p>
+            <p id="book-group-calc" class="text-xs text-stone-600">2 personas × 10€ / persona</p>
+          </div>
+        </div>
         <div>
           <label data-i18n="cal_pick_day" class="lbl">Elige día y hora *</label>
           <div class="grid md:grid-cols-2 gap-5 bg-white border border-sun-300 rounded-2xl p-4 sm:p-5">
@@ -475,6 +518,26 @@ tailwind.config = {
         <button type="button" onclick="downloadQr()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sun-500 hover:bg-sun-400 text-charcoal-900 text-sm font-bold"><i data-lucide="download" class="w-4 h-4"></i><span id="qr-dl-label">Descargar QR</span></button>
       </div>
     </div>
+    <!-- UBICACIÓN EN EL MAPA -->
+    <div class="py-8 border-b border-stone-800 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h4 class="font-serif text-lg font-bold text-white flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-sun-400"></i><span data-i18n="map_title">Nuestra Ubicación</span></h4>
+          <p data-i18n="map_desc" class="text-sm text-stone-400 mt-1">Frente Calle Hibiscos 8, donde hay una máquina ATM verde y negra, Nerja (Málaga).</p>
+        </div>
+        <a href="https://www.google.com/maps/search/36.766043,+-3.868056/data=!18m1!1e1" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sun-500 hover:bg-sun-400 text-charcoal-900 text-sm font-bold w-fit shrink-0 transition-colors">
+          <i data-lucide="navigation" class="w-4 h-4"></i><span data-i18n="map_cta">Cómo llegar (Google Maps)</span>
+        </a>
+      </div>
+      <div class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-stone-700 shadow-lg bg-stone-800">
+        <iframe
+          src="https://maps.google.com/maps?q=36.766043,-3.868056&hl=es&z=16&output=embed"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Ubicación de JustBreatheNerja"></iframe>
+      </div>
+    </div>
+
     <div class="pt-6 text-center text-xs text-stone-500 flex flex-col sm:flex-row justify-between items-center gap-2">
       <p data-i18n="foot_copy">© 2026 JustBreatheNerja • Dirigido por Kristal. Todos los derechos reservados.</p>
       <p class="flex items-center gap-4"><button type="button" data-legal="legal" data-i18n="foot_legal" class="underline hover:text-sun-400">Aviso legal</button><button type="button" data-legal="privacy" data-i18n="foot_privacy" class="underline hover:text-sun-400">Política de privacidad</button></p>
@@ -565,7 +628,7 @@ tailwind.config = {
         <div>
           <span data-i18n="adm_eyebrow" class="text-xs font-bold uppercase tracking-wider text-sun-400">Panel de Administración • JustBreatheNerja</span>
           <h3 id="admin-greeting" class="font-serif text-2xl font-bold">Hola, Admin</h3>
-          <p id="admin-email-display" class="text-xs text-stone-300">davidarion779@gmail.com</p>
+          <p id="admin-email-display" class="text-xs text-stone-300">love_krista_love@hotmail.com</p>
         </div>
         <div class="flex items-center gap-2.5 self-start sm:self-center">
           <button type="button" onclick="loadAdminBookings()" data-i18n="adm_refresh" class="px-3.5 py-2 rounded-xl bg-sun-500 hover:bg-sun-400 text-charcoal-900 text-xs font-bold transition-colors">Actualizar</button>
@@ -711,8 +774,11 @@ async function rpcSafe(fn, args) {
 }
 window.addEventListener('unhandledrejection', e => console.error('Promesa sin capturar:', e.reason));
 
-const ADMIN_EMAIL = 'davidarion779@gmail.com';
-const isAdminUser = u => !!(u && u.email && u.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+const ADMIN_EMAILS = [
+  'love_krista_love@hotmail.com',
+  'davidarion779@gmail.com'
+];
+const isAdminUser = u => !!(u && u.email && ADMIN_EMAILS.includes(u.email.trim().toLowerCase()));
 
 lucide.createIcons();
 
@@ -773,7 +839,7 @@ opt_priv:'Clase privada individual — 50€',
 opt_grp:'Clase privada en grupo — 10€ / persona',
 book_lbl_notes:'Notas (lesiones, si vienes con niños, nivel previo...)',book_ph_notes:'Cuéntale a Kristal cualquier detalle para adaptar la clase a ti...',book_btn_submit:'Confirmar mi reserva',book_history_title:'Tus próximas reservas',
 foot_desc:'Clases de yoga inclusivas, conscientes y luminosas dirigidas por Kristal en Nerja (Málaga). Respira, muévete y reconecta contigo.',foot_contact_title:'Contacto Directo',foot_wa_direct:'WhatsApp Directo con Kristal',foot_social_title:'Síguenos en Redes',foot_social_sub:'Descubre novedades, prácticas al aire libre y consejos de bienestar:',
-foot_copy:'© 2026 JustBreatheNerja • Dirigido por Kristal. Todos los derechos reservados.',foot_motto:'Respira profundo • Nerja, Costa del Sol',lb_prev:'Anterior',lb_next:'Siguiente',
+foot_copy:'© 2026 JustBreatheNerja • Dirigido por Kristal. Todos los derechos reservados.',foot_motto:'Respira profundo • Nerja, Costa del Sol',map_title:'Nuestra Ubicación',map_desc:'Frente Calle Hibiscos 8, donde hay una máquina ATM verde y negra, Nerja (Málaga).',map_cta:'Cómo llegar (Google Maps)',rv_spot_title:'Destacadas',rv_spot_all:'Ver todas',lb_prev:'Anterior',lb_next:'Siguiente',
 auth_modal_title:'Área Personal • JustBreatheNerja',auth_tab_login:'Iniciar Sesión',auth_tab_reg:'Crear Cuenta',auth_lbl_email:'Correo Electrónico',auth_lbl_pass:'Contraseña',auth_lbl_name:'Nombre Completo',cal_pick_day:'Elige día y hora *',cal_pick_time:'Horas disponibles',cal_taken:'Ocupada',cal_none:'Elige un día para ver las horas libres.',cal_legend:'Solo se activan los días en que se imparte la clase elegida. El número indica las plazas libres; los días tachados tienen el aforo completo.',cal_chosen:'Tu reserva:',cal_full:'Aforo completo',cal_left:'Quedan {n} plazas',cal_days_for:'Esta clase se imparte:',cal_no_class:'Esta clase aún no tiene horario fijo. Escribe a Kristal por WhatsApp.',t_slot_taken:'Esa hora acaba de ser reservada. Elige otra.',t_booked:'¡Reserva confirmada!',t_select_slot:'Elige un día y una hora en el calendario',t_cancelled:'Reserva cancelada',bk_cancel:'Cancelar',auth_btn_login:'Entrar a mi Perfil',auth_btn_reg:'Registrarme y Configurar mi Cuerpo',
 prof_welcome_tag:'Bienvenido/a a tu espacio',prof_logout:'Cerrar Sesión',prof_body_title:'Tus Datos Corporales',bp_lbl_age:'Edad (años)',bp_lbl_level:'Nivel Previo',bp_lvl_beg:'Principiante',bp_lvl_int:'Intermedio',bp_lvl_adv:'Avanzado',bp_lbl_weight:'Peso (kg)',bp_lbl_height:'Altura (cm)',bp_lbl_goal:'Objetivo Principal',
 bp_g_mob:'Ganar movilidad y aliviar rigidez',bp_g_str:'Tonificar y ganar fuerza/energía',bp_g_rel:'Reducir estrés y respirar mejor',bp_g_gen:'Recuperación suave / cuidar articulaciones',bp_g_kid:'Práctica para niños / familia',
@@ -794,7 +860,11 @@ t_conn:"Error de conexión",
 t_login_err:"Error al iniciar sesión",
 t_slot_invalid:"Ese horario no está disponible. Elige otro.",
 t_slot_past:"Esa clase ya ha pasado.",
-t_timeout:"La conexión tarda demasiado. Inténtalo de nuevo."
+t_timeout:"La conexión tarda demasiado. Inténtalo de nuevo.",
+grp_lbl_size:"Número de personas *",
+grp_total_lbl:"Precio total a abonar",
+grp_calc_tpl:"{n} personas × 10€ / persona",
+cal_priv_avail:"Disponible"
 },
 en: {
 nav_home:'Home',nav_kristal:'Kristal',nav_classes:'Yoga Styles',nav_gallery:'Gallery',nav_prices:'Pricing',nav_book:'Book Now',nav_contact:'Contact & Social',nav_reviews:'Reviews',nav_area:'Member Area',nav_hello:'Hello,',modal_close:'Close',
@@ -849,7 +919,7 @@ opt_priv:'Private individual class — €50',
 opt_grp:'Private group class — €10 / person',
 book_lbl_notes:'Notes (injuries, coming with kids, experience level...)',book_ph_notes:'Tell Kristal any details so she can tailor the session to you...',book_btn_submit:'Confirm my booking',book_history_title:'Your upcoming bookings',
 foot_desc:'Inclusive, mindful, and sun-filled yoga classes led by Kristal in Nerja (Málaga). Breathe, move, and reconnect with yourself.',foot_contact_title:'Direct Contact',foot_wa_direct:'Direct WhatsApp with Kristal',foot_social_title:'Follow Us',foot_social_sub:'Discover news, outdoor sessions, and wellness tips:',
-foot_copy:'© 2026 JustBreatheNerja • Led by Kristal. All rights reserved.',foot_motto:'Breathe deep • Nerja, Costa del Sol',lb_prev:'Previous',lb_next:'Next',
+foot_copy:'© 2026 JustBreatheNerja • Led by Kristal. All rights reserved.',foot_motto:'Breathe deep • Nerja, Costa del Sol',map_title:'Our Location',map_desc:'Opposite Calle Hibiscos 8, where there is a green and black ATM machine, Nerja (Málaga).',map_cta:'Get directions (Google Maps)',rv_spot_title:'Featured',rv_spot_all:'See all',lb_prev:'Previous',lb_next:'Next',
 auth_modal_title:'Member Area • JustBreatheNerja',auth_tab_login:'Log In',auth_tab_reg:'Sign Up',auth_lbl_email:'Email Address',auth_lbl_pass:'Password',auth_lbl_name:'Full Name',cal_pick_day:'Choose day and time *',cal_pick_time:'Available times',cal_taken:'Booked',cal_none:'Pick a day to see the free times.',cal_legend:'The number shows the free spots; crossed-out days are fully booked.',cal_chosen:'Your booking:',cal_full:'Fully booked',cal_left:'{n} spots left',cal_days_for:'This class runs on:',cal_no_class:'This class has no fixed schedule yet. Message Kristal on WhatsApp.',t_slot_taken:'That time was just booked. Please pick another.',t_booked:'Booking confirmed!',t_select_slot:'Pick a day and time in the calendar',t_cancelled:'Booking cancelled',bk_cancel:'Cancel',auth_btn_login:'Enter My Profile',auth_btn_reg:'Register & Set Up Body Profile',
 prof_welcome_tag:'Welcome to your space',prof_logout:'Log Out',prof_body_title:'Your Body Profile',bp_lbl_age:'Age (years)',bp_lbl_level:'Experience Level',bp_lvl_beg:'Beginner',bp_lvl_int:'Intermediate',bp_lvl_adv:'Advanced',bp_lbl_weight:'Weight (kg)',bp_lbl_height:'Height (cm)',bp_lbl_goal:'Main Goal',
 bp_g_mob:'Gain mobility & ease stiffness',bp_g_str:'Tone up & build strength/energy',bp_g_rel:'Reduce stress & breathe better',bp_g_gen:'Gentle recovery / joint care',bp_g_kid:'Practice for kids / family',
@@ -870,7 +940,11 @@ t_conn:"Connection error",
 t_login_err:"Login failed",
 t_slot_invalid:"That time is not available. Please pick another.",
 t_slot_past:"That class has already taken place.",
-t_timeout:"The connection is taking too long. Please try again."
+t_timeout:"The connection is taking too long. Please try again.",
+grp_lbl_size:"Number of people *",
+grp_total_lbl:"Total amount to pay",
+grp_calc_tpl:"{n} people × €10 / person",
+cal_priv_avail:"Available"
 },
 sv: {
 nav_home:'Hem',nav_kristal:'Kristal',nav_classes:'Yogastilar',nav_gallery:'Galleri',nav_prices:'Priser',nav_book:'Boka',nav_contact:'Kontakt & Socialt',nav_reviews:'Omdömen',nav_area:'Medlemssida',nav_hello:'Hej,',modal_close:'Stäng',
@@ -925,7 +999,7 @@ opt_priv:'Privat individuell klass — 50€',
 opt_grp:'Privat gruppklass — 10€ / person',
 book_lbl_notes:'Anteckningar (skador, om du tar med barn, tidigare nivå...)',book_ph_notes:'Berätta gärna för Kristal om det är något hon bör anpassa för dig...',book_btn_submit:'Bekräfta min bokning',book_history_title:'Dina kommande bokningar',
 foot_desc:'Inkluderande, medvetna och soliga yogaklasser ledda av Kristal i Nerja (Málaga). Andas, rör dig och hitta tillbaka till dig själv.',foot_contact_title:'Direktkontakt',foot_wa_direct:'Direkt WhatsApp med Kristal',foot_social_title:'Följ oss i Sociala Medier',foot_social_sub:'Upptäck nyheter, utomhuspass och hälsotips:',
-foot_copy:'© 2026 JustBreatheNerja • Drivs av Kristal. Alla rättigheter förbehållna.',foot_motto:'Andas djupt • Nerja, Costa del Sol',lb_prev:'Föregående',lb_next:'Nästa',
+foot_copy:'© 2026 JustBreatheNerja • Drivs av Kristal. Alla rättigheter förbehållna.',foot_motto:'Andas djupt • Nerja, Costa del Sol',map_title:'Vår plats',map_desc:'Mittemot Calle Hibiscos 8, där det finns en grön och svart bankomat (ATM), Nerja (Málaga).',map_cta:'Hitta hit (Google Maps)',rv_spot_title:'Utvalda',rv_spot_all:'Visa alla',lb_prev:'Föregående',lb_next:'Nästa',
 auth_modal_title:'Medlemssida • JustBreatheNerja',auth_tab_login:'Logga in',auth_tab_reg:'Skapa Konto',auth_lbl_email:'E-postadress',auth_lbl_pass:'Lösenord',auth_lbl_name:'Fullständigt Namn',cal_pick_day:'Välj dag och tid *',cal_pick_time:'Lediga tider',cal_taken:'Upptagen',cal_none:'Välj en dag för att se lediga tider.',cal_legend:'Siffran visar lediga platser; överstrukna dagar är fullbokade.',cal_chosen:'Din bokning:',cal_full:'Fullbokat',cal_left:'{n} platser kvar',cal_days_for:'Denna klass hålls:',cal_no_class:'Den här klassen har inget fast schema ännu. Skriv till Kristal på WhatsApp.',t_slot_taken:'Den tiden blev precis bokad. Välj en annan.',t_booked:'Bokningen är bekräftad!',t_select_slot:'Välj dag och tid i kalendern',t_cancelled:'Bokningen har avbokats',bk_cancel:'Avboka',auth_btn_login:'Gå till min Profil',auth_btn_reg:'Registrera & Ställ in Kroppsprofil',
 prof_welcome_tag:'Välkommen till din sida',prof_logout:'Logga ut',prof_body_title:'Dina Kroppsdata',bp_lbl_age:'Ålder (år)',bp_lbl_level:'Tidigare Nivå',bp_lvl_beg:'Nybörjare',bp_lvl_int:'Medel',bp_lvl_adv:'Avancerad',bp_lbl_weight:'Vikt (kg)',bp_lbl_height:'Längd (cm)',bp_lbl_goal:'Huvudmål',
 bp_g_mob:'Öka rörlighet och minska stelhet',bp_g_str:'Tona kroppen och få styrka/energi',bp_g_rel:'Minska stress och andas bättre',bp_g_gen:'Mjuk återhämtning / skona leder',bp_g_kid:'Yoga för barn / familj',
@@ -946,7 +1020,11 @@ t_conn:"Anslutningsfel",
 t_login_err:"Inloggningen misslyckades",
 t_slot_invalid:"Den tiden är inte tillgänglig. Välj en annan.",
 t_slot_past:"Passet har redan varit.",
-t_timeout:"Anslutningen tar för lång tid. Försök igen."
+t_timeout:"Anslutningen tar för lång tid. Försök igen.",
+grp_lbl_size:"Antal personer *",
+grp_total_lbl:"Totalt belopp att betala",
+grp_calc_tpl:"{n} personer × 10€ / person",
+cal_priv_avail:"Tillgänglig"
 }
 };
 
@@ -989,9 +1067,9 @@ async function getActiveSessionUser() {
 // PAGOS (transferencia, Bizum, efectivo) · DATOS DEL NEGOCIO
 // =====================================================================
 const PAY = {
-  iban: 'ES00 0000 0000 0000 0000 0000',        // PROVISIONAL: sustituir por el IBAN real
-  holder: 'JustBreatheNerja (titular provisional)',
-  bizum: '+34 642 43 36 86',
+  iban: 'ES2821000365361300007815',
+  holder: 'Christina Wilhelmina Maria van Dreumel',
+  bizum: '+34 642 433 686',
   wa: '34642433686'
 };
 const SITE_URL = 'https://www.justbreathenerja.com';   // dirección principal de la web (la usa el código QR)
@@ -1043,17 +1121,38 @@ function renderPayUi() {
   renderPendingOrders();
 }
 
+function updateGroupTotal() {
+  const input = document.getElementById('book-group-size');
+  const totalEl = document.getElementById('book-group-total');
+  const calcEl = document.getElementById('book-group-calc');
+  if (!input || !totalEl || !calcEl) return;
+  let n = parseInt(input.value, 10);
+  if (isNaN(n) || n < 2) n = 2;
+  if (n > 20) n = 20;
+  const total = n * 10;
+  totalEl.textContent = `${total}€`;
+  calcEl.textContent = T('grp_calc_tpl').replace('{n}', n);
+}
+
 function updatePayVisibility() {
   const wrap = document.getElementById('pay-method-wrap');
+  const grpWrap = document.getElementById('group-size-wrap');
   const plan = document.getElementById('book-plan')?.value || '';
   if (wrap) wrap.classList.toggle('hidden', plan.startsWith('use_') || plan === 'private' || plan === 'group');
+  if (grpWrap) {
+    grpWrap.classList.toggle('hidden', plan !== 'group');
+    if (plan === 'group') updateGroupTotal();
+  }
+  cal.selDate = null;
+  cal.selTime = null;
+  renderCalendar();
 }
 
 function showPaymentModal(o) {
   const box = document.getElementById('pay-modal-body'); if (!box) return;
   const row = (l, v, copy) => `<div class="flex items-center justify-between gap-3 bg-sun-50 border border-sun-200 rounded-xl px-4 py-2.5 text-sm"><div class="min-w-0"><p class="text-[11px] uppercase font-bold text-stone-500">${escapeHtml(l)}</p><p class="font-semibold text-charcoal-900 break-all">${escapeHtml(v)}</p></div>${copy ? `<button type="button" data-copy="${escapeHtml(v)}" class="shrink-0 px-3 py-1.5 rounded-lg bg-white border border-sun-300 text-xs font-bold hover:bg-sun-200">${escapeHtml(P('copy'))}</button>` : ''}</div>`;
   let rows = row(P('amount'), `${o.amount}€`, false) + row(P('concept'), o.concept, true);
-  if (o.method === 'transfer') rows = row(P('iban'), PAY.iban, true) + row(P('holder'), PAY.holder, false) + rows + `<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">${escapeHtml(P('provisional'))}</p>`;
+  if (o.method === 'transfer') rows = row(P('iban'), PAY.iban, true) + row(P('holder'), PAY.holder, false) + rows;
   if (o.method === 'bizum') rows = row(P('bizum_to'), PAY.bizum, true) + rows;
   const wa = `https://wa.me/${PAY.wa}?text=${encodeURIComponent(`${P('wa_msg')} ${o.concept} (${o.amount}€)`)}`;
   box.innerHTML = `
@@ -1252,8 +1351,15 @@ function setLanguage(lang) {
   }
   renderBookings();
   renderCalendar();
+  updateGroupTotal();
   renderLegal();
+  const sideLbl = document.getElementById('rv-side-label');
+  const sideBtn = document.getElementById('rv-side-btn');
+  if (sideLbl) sideLbl.textContent = T('nav_reviews');
+  if (sideBtn) sideBtn.setAttribute('aria-label', T('nav_reviews'));
   renderNotifBadge(); if (notifOpen) renderNotifs();
+  const mapFrame = document.querySelector('#contacto iframe');
+  if (mapFrame) mapFrame.src = `https://maps.google.com/maps?q=36.766043,-3.868056&hl=${encodeURIComponent(lang)}&z=16&output=embed`;
   if (changed) showToast(dict.toast_lang);
 }
 
@@ -1437,11 +1543,34 @@ const MAX_DAYS_AHEAD = 60;
 const cal = { month: null, selDate: null, selTime: null, taken: {}, seats: {}, mine: {} };
 
 const currentClass = () => document.getElementById('book-class')?.value;
-const slotsOf = ds => (SCHEDULE[new Date(ds + 'T12:00:00').getDay()] || [])
-  .filter(s => s.c === currentClass()).map(s => s.t);
+const PRIVATE_DAYS = [0, 3, 5, 6]; // Domingo, Miércoles, Viernes, Sábado
+const PRIVATE_HOURS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
+
+const isPrivatePlan = () => {
+  const p = document.getElementById('book-plan')?.value || '';
+  return p === 'private' || p === 'group';
+};
+
+const slotsOf = ds => {
+  const dow = new Date(ds + 'T12:00:00').getDay();
+  const scheduled = SCHEDULE[dow] || [];
+  if (isPrivatePlan()) {
+    if (!PRIVATE_DAYS.includes(dow)) return [];
+    const occupied = new Set(scheduled.map(s => s.t));
+    return PRIVATE_HOURS.filter(h => !occupied.has(h));
+  }
+  return scheduled.filter(s => s.c === currentClass()).map(s => s.t);
+};
 
 function classScheduleText(cls) {
   const loc = LOCALES[currentLang] || 'es-ES';
+  if (isPrivatePlan()) {
+    return PRIVATE_DAYS
+      .slice()
+      .sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7))
+      .map(dow => new Date(2024, 0, 7 + dow).toLocaleDateString(loc, { weekday: 'long' }))
+      .join(', ') + ' (09:00 - 14:00)';
+  }
   return Object.entries(SCHEDULE)
     .map(([dow, arr]) => [Number(dow), arr.filter(s => s.c === cls)])
     .filter(([, a]) => a.length)
@@ -1484,7 +1613,7 @@ function initCalendar() {
         if (isAdminUser(getStoredUser())) {
           loadAdminBookings();
           const r = payload.new || {};
-          if (payload.eventType === 'INSERT') showToast(`🔔 ${T('adm_new_booking')}: ${r.client_name || ''} · ${r.yoga_class || ''} · ${r.preferred_date || ''} ${String(r.time_slot || '').slice(0, 5)}`, 9000);
+          if (payload.eventType === 'INSERT') loadAdminNotifications();
         }
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pass_orders' }, payload => {
@@ -1570,7 +1699,8 @@ function renderCalendar() {
     else if (fullDay) cls += 'bg-stone-100 text-stone-400 cursor-not-allowed';
     else cls += 'text-stone-300 cursor-not-allowed';
     const canClick = enabled || cal.selDate === ds;
-    cells += `<button type="button" ${canClick ? `data-day="${ds}"` : 'disabled'} class="${cls}"><span class="${fullDay ? 'line-through' : ''}">${d}</span>${seatsLeft > 0 ? `<span class="text-[10px] font-medium mt-0.5 opacity-80">${seatsLeft}</span>` : fullDay ? `<span class="text-[8px] font-bold mt-0.5 text-red-400 uppercase tracking-tight">${escapeHtml(T('cal_full'))}</span>` : ''}</button>`;
+    const showSeats = !isPrivatePlan();
+    cells += `<button type="button" ${canClick ? `data-day="${ds}"` : 'disabled'} class="${cls}"><span class="${fullDay ? 'line-through' : ''}">${d}</span>${(showSeats && seatsLeft > 0) ? `<span class="text-[10px] font-medium mt-0.5 opacity-80">${seatsLeft}</span>` : fullDay ? `<span class="text-[8px] font-bold mt-0.5 text-red-400 uppercase tracking-tight">${escapeHtml(T('cal_full'))}</span>` : ''}</button>`;
   }
   daysBox.innerHTML = `
     <div class="flex items-center justify-between mb-3">
@@ -1600,7 +1730,7 @@ function renderCalendar() {
     if (blocked) cls += 'bg-stone-100 text-stone-400 cursor-not-allowed';
     else if (cal.selTime === t) cls += 'bg-charcoal-900 text-white';
     else cls += 'bg-sun-100 hover:bg-sun-300 text-charcoal-900';
-    const label = mine ? P('mine') : full ? T('cal_full') : isPast(cal.selDate, t) ? '' : T('cal_left').replace('{n}', left(cal.selDate, t));
+    const label = mine ? P('mine') : full ? T('cal_full') : isPast(cal.selDate, t) ? '' : (isPrivatePlan() ? T('cal_priv_avail') : T('cal_left').replace('{n}', left(cal.selDate, t)));
     return `<button type="button" ${blocked ? 'disabled' : `data-time="${t}"`} class="${cls}"><span>${t}</span><span class="text-xs font-medium">${label}</span></button>`;
   }).join('');
   timesBox.innerHTML = `
@@ -1687,9 +1817,19 @@ async function submitBooking(event) {
   const notes = document.getElementById('book-notes').value.trim();
   if (!name || !phone) return showToast(P('need_data'));
 
-  // Clases privadas: se acuerdan por WhatsApp
+  // Clases privadas: requieren elegir día y hora en el calendario (sin pisar clases fijas)
   if (planKey === 'private' || planKey === 'group') {
-    const msg = `Hola Kristal, soy ${name} (${phone}). Quiero reservar: ${planLabel}.${notes ? ' Notas: ' + notes : ''}`;
+    if (!cal.selDate || !cal.selTime) return showToast(T('t_select_slot'));
+    let msg;
+    if (planKey === 'group') {
+      let groupSize = parseInt(document.getElementById('book-group-size')?.value, 10);
+      if (isNaN(groupSize) || groupSize < 2) groupSize = 2;
+      if (groupSize > 20) groupSize = 20;
+      const total = groupSize * 10;
+      msg = `Hola Kristal, soy ${name} (${phone}). Quiero reservar: ${planLabel} para ${groupSize} personas (Total: ${total}€, 10€/persona) el ${fmtDate(cal.selDate)} a las ${cal.selTime}.${notes ? ' Notas: ' + notes : ''}`;
+    } else {
+      msg = `Hola Kristal, soy ${name} (${phone}). Quiero reservar: ${planLabel} el ${fmtDate(cal.selDate)} a las ${cal.selTime}.${notes ? ' Notas: ' + notes : ''}`;
+    }
     window.open(`https://wa.me/${PAY.wa}?text=${encodeURIComponent(msg)}`, '_blank');
     return;
   }
@@ -1946,6 +2086,10 @@ const CLASS_KEY = { 'Blacklotus yoga': 'c1_title', 'Introduction into Ashtanga y
 
 function notifText(n) {
   const d = n.data || {};
+  if (n.kind === 'admin_new_booking') {
+    const cls = CLASS_KEY[d.class] ? T(CLASS_KEY[d.class]) : (d.class || '');
+    return `Nueva reserva: ${d.name || 'Cliente'}${d.phone ? ' (' + d.phone + ')' : ''} · ${cls} · ${d.date ? fmtDate(d.date) : ''} ${String(d.time || '').slice(0, 5)}`;
+  }
   if (n.kind === 'booking_confirmed') {
     const cls = CLASS_KEY[d.class] ? T(CLASS_KEY[d.class]) : (d.class || '');
     return NTX('booking').replace('{class}', cls).replace('{date}', d.date ? fmtDate(d.date) : '').replace('{time}', String(d.time || '').slice(0, 5));
@@ -1972,6 +2116,11 @@ function renderNotifs() {
 async function markNotifsRead() {
   const u = getStoredUser(); if (!u?.id || !notifs.some(n => !n.read)) return;
   notifs = notifs.map(n => ({ ...n, read: true })); renderNotifBadge();
+  if (isAdminUser(u)) {
+    const newest = notifs[0]?.created_at || new Date().toISOString();
+    localStorage.setItem('jbn_adm_notif_read_' + (u.email || 'default').trim().toLowerCase(), newest);
+    return;
+  }
   try { await withTimeout(sb.from('notifications').update({ read: true }).eq('user_id', u.id).eq('read', false)); } catch (e) { console.warn(e); }
 }
 function openNotifs() {
@@ -1985,8 +2134,44 @@ function closeNotifs() {
   m.classList.add('hidden'); m.classList.remove('flex');
   markNotifsRead();
 }
+async function loadAdminNotifications() {
+  try {
+    const { data, error } = await withTimeout(
+      sb.from('bookings')
+        .select('id, client_name, client_phone, yoga_class, preferred_date, time_slot, payment_status, created_at')
+        .order('created_at', { ascending: false })
+        .limit(20)
+    );
+    if (error) { console.warn('admin notifications:', error.message); return; }
+    const admEmail = (getStoredUser()?.email || 'default').trim().toLowerCase();
+    const lastRead = localStorage.getItem('jbn_adm_notif_read_' + admEmail) || '1970-01-01T00:00:00Z';
+    const list = (data || []).map(r => ({
+      id: 'adm-bk-' + r.id,
+      kind: 'admin_new_booking',
+      data: {
+        name: r.client_name,
+        phone: r.client_phone,
+        class: r.yoga_class,
+        date: r.preferred_date,
+        time: r.time_slot,
+        status: r.payment_status
+      },
+      read: (r.created_at || '') <= lastRead,
+      created_at: r.created_at || new Date().toISOString()
+    }));
+    const fresh = notifInit ? list.filter(n => !knownNotifIds.has(n.id) && !n.read) : [];
+    list.forEach(n => knownNotifIds.add(n.id));
+    notifInit = true;
+    notifs = list;
+    renderNotifBadge();
+    if (notifOpen) renderNotifs();
+    fresh.slice(0, 3).forEach(n => showToast('🔔 ' + notifText(n), 9000));
+  } catch (e) { console.warn(e); }
+}
+
 async function loadNotifications() {
-  const u = getStoredUser(); if (!u?.id || isAdminUser(u)) return;
+  const u = getStoredUser(); if (!u?.id) return;
+  if (isAdminUser(u)) { await loadAdminNotifications(); return; }
   try {
     const { data, error } = await withTimeout(sb.from('notifications').select('id,kind,data,read,created_at')
       .eq('user_id', u.id).order('created_at', { ascending: false }).limit(30));
@@ -2149,6 +2334,26 @@ function renderReviews() {
       </div></article>`;
   }).join('') : `<p class="sm:col-span-2 text-center text-sm text-stone-500 bg-white border border-sun-200 rounded-2xl p-6">${escapeHtml(RV('empty'))}</p>`;
   document.getElementById('rv-more').classList.toggle('hidden', n <= rvShown);
+
+  const spotWrap = document.getElementById('rv-spotlight');
+  const spotList = document.getElementById('rv-spot-list');
+  const spotTitle = document.querySelector('#rv-spot-title span');
+  const spotOpen = document.getElementById('rv-spot-open');
+  const sideLbl = document.getElementById('rv-side-label');
+  const sideBtn = document.getElementById('rv-side-btn');
+  if (sideLbl) sideLbl.textContent = T('nav_reviews');
+  if (sideBtn) sideBtn.setAttribute('aria-label', T('nav_reviews'));
+  if (spotTitle) spotTitle.textContent = T('rv_spot_title');
+  if (spotOpen) spotOpen.textContent = T('rv_spot_all');
+  if (spotWrap && spotList) {
+    const featured = [...reviews].sort((a, b) => (b.rating - a.rating) || (new Date(b.created_at) - new Date(a.created_at))).slice(0, 3);
+    spotList.innerHTML = featured.length
+      ? featured.map(r => `<button type="button" onclick="toggleReviewsDrawer()" class="w-full text-left bg-sun-50/90 hover:bg-sun-100 border border-sun-200 rounded-xl p-2.5 transition-colors space-y-1">
+          <div class="flex items-center justify-between gap-1">${starsHtml(r.rating, 'text-xs')}<span class="text-[10px] font-bold text-charcoal-900 truncate">${escapeHtml(r.author_name)}</span></div>
+          <p class="text-[11px] text-stone-600 line-clamp-2 leading-snug">${escapeHtml(r.comment)}</p>
+        </button>`).join('')
+      : `<p class="text-[11px] text-stone-500">${escapeHtml(RV('empty'))}</p>`;
+  }
 }
 
 function resetMyReview() {
@@ -2222,6 +2427,12 @@ async function deleteReview(id) {
 const deleteMyReview = () => { if (myReview) deleteReview(myReview.id); };
 function showMoreReviews() { rvShown += 6; renderReviews(); }
 
+function toggleReviewsDrawer() {
+  const panel = document.getElementById('resenas');
+  if (!panel) return;
+  panel.classList.toggle('translate-x-full');
+}
+
 function initReviews() {
   const box = document.getElementById('rv-stars');
   box.addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (b) { rvRating = Number(b.dataset.star); paintStars(rvRating); } });
@@ -2234,23 +2445,26 @@ function initReviews() {
 // ---- Aviso legal y política de privacidad ----
 // RELLENAR con los datos reales de Kristal antes de publicar:
 const LEGAL = {
-  owner: '[NOMBRE Y APELLIDOS O RAZÓN SOCIAL DE KRISTAL]',
-  nif: '[NIF / CIF]',
-  address: '[DIRECCIÓN COMPLETA, NERJA (MÁLAGA)]',
-  email: '[EMAIL DE CONTACTO]',
+  owner: 'Christina Wilhelmina Maria van Dreumel',
+  address: {
+    es: 'Frente Calle Hibiscos 8, donde hay una máquina ATM verde y negra, Nerja (Málaga)',
+    en: 'Opposite Calle Hibiscos 8, where there is a green and black ATM machine, Nerja (Málaga)',
+    sv: 'Mittemot Calle Hibiscos 8, där det finns en grön och svart bankomat (ATM), Nerja (Málaga)'
+  },
+  email: 'love_krista_love@hotmail.com',
   phone: '+34 642 433 686'
 };
 const LEGAL_DOCS = {
 es: {
   legal: { title: 'Aviso legal', updated: 'Última actualización: diciembre de 2026', sections: [
-    ['Titular del sitio web', `{owner} (NIF/CIF: {nif}). Domicilio: {address}. Contacto: {email} · {phone}. Sitio web de JustBreatheNerja, clases de yoga en Nerja (Málaga).`],
+    ['Titular del sitio web', `{owner}. Domicilio: {address}. Contacto: {email} · {phone}. Sitio web de JustBreatheNerja, clases de yoga en Nerja (Málaga).`],
     ['Objeto', `Esta web ofrece información sobre las clases y permite reservar clases y comprar bonos. El acceso y uso de la web implica aceptar este aviso.`],
     ['Propiedad intelectual', `Los textos, imágenes, diseño y código pertenecen al titular o se usan con licencia. No pueden reproducirse ni distribuirse sin autorización.`],
     ['Pagos', `La web no procesa pagos. Los pagos se hacen por transferencia, Bizum o en efectivo directamente al titular, que confirma cada pago manualmente.`],
     ['Salud y responsabilidad', `El plan personalizado y las recomendaciones son orientativos y no sustituyen el consejo médico. Si tienes lesiones o condiciones de salud, consulta con un profesional sanitario antes de practicar e infórmanos para adaptar la clase. El titular no responde de interrupciones técnicas ni de un uso indebido de la web.`],
     ['Legislación', `Se rige por la legislación española. Para cualquier controversia serán competentes los juzgados y tribunales que correspondan conforme a la normativa aplicable.`] ] },
   privacy: { title: 'Política de privacidad', updated: 'Última actualización: diciembre de 2026', sections: [
-    ['1. Responsable', `{owner} (NIF/CIF: {nif}), con domicilio en {address}. Contacto: {email} · {phone}.`],
+    ['1. Responsable', `{owner}, con domicilio en {address}. Contacto: {email} · {phone}.`],
     ['2. Datos que tratamos', `Nombre, teléfono, correo electrónico y contraseña (gestionada de forma segura por el sistema de autenticación); tus reservas, bonos y pagos (método, importe y estado; no guardamos tarjetas ni tu cuenta bancaria); y, si decides facilitarlos, tus datos de perfil corporal (edad, nivel, peso, altura, objetivo y molestias) y las notas que escribas al reservar.`],
     ['3. Finalidad y base jurídica', `Gestionar tu cuenta, tus reservas, bonos y pagos y comunicarnos contigo sobre ellos (ejecución del contrato, art. 6.1.b RGPD). Los datos de salud se usan solo para adaptar las clases y los tratamos con tu consentimiento expreso (art. 9.2.a RGPD), que puedes retirar en cualquier momento sin que afecte a lo anterior. Si publicas una reseña, se mostrará públicamente tu nombre, la inicial del apellido, tu puntuación y tu comentario; la publicas con tu consentimiento (art. 6.1.a RGPD) y puedes editarla o borrarla cuando quieras.`],
     ['4. Destinatarios', `No cedemos tus datos a terceros salvo obligación legal. Usamos proveedores que los tratan por nuestra cuenta: Supabase (base de datos y autenticación), el servicio de alojamiento de la web y el servicio de envío de correos de aviso al titular. Pueden estar fuera del Espacio Económico Europeo, con las garantías previstas en la normativa.`],
@@ -2261,14 +2475,14 @@ es: {
 },
 en: {
   legal: { title: 'Legal notice', updated: 'Last updated: December 2026', sections: [
-    ['Website owner', `{owner} (Tax ID: {nif}). Address: {address}. Contact: {email} · {phone}. Website of JustBreatheNerja, yoga classes in Nerja (Málaga, Spain).`],
+    ['Website owner', `{owner}. Address: {address}. Contact: {email} · {phone}. Website of JustBreatheNerja, yoga classes in Nerja (Málaga, Spain).`],
     ['Purpose', `This website provides information about the classes and lets you book classes and buy passes. Using the website means you accept this notice.`],
     ['Intellectual property', `Texts, images, design and code belong to the owner or are used under licence. They may not be copied or distributed without permission.`],
     ['Payments', `The website does not process payments. Payments are made by bank transfer, Bizum or cash directly to the owner, who confirms each payment manually.`],
     ['Health and liability', `The personalised plan and recommendations are indicative and do not replace medical advice. If you have injuries or health conditions, consult a health professional before practising and tell us so we can adapt the class. The owner is not liable for technical interruptions or misuse of the website.`],
     ['Governing law', `Spanish law applies. Any dispute will be heard by the courts that have jurisdiction under the applicable rules.`] ] },
   privacy: { title: 'Privacy policy', updated: 'Last updated: December 2026', sections: [
-    ['1. Controller', `{owner} (Tax ID: {nif}), address: {address}. Contact: {email} · {phone}.`],
+    ['1. Controller', `{owner}, address: {address}. Contact: {email} · {phone}.`],
     ['2. Data we process', `Name, phone, email and password (handled securely by the authentication system); your bookings, passes and payments (method, amount and status; we do not store cards or your bank account); and, if you choose to provide them, your body profile (age, level, weight, height, goal and discomfort) and any notes you write when booking.`],
     ['3. Purpose and legal basis', `To manage your account, bookings, passes and payments and to contact you about them (performance of a contract, Art. 6(1)(b) GDPR). Health data is used only to adapt the classes and is processed with your explicit consent (Art. 9(2)(a) GDPR), which you can withdraw at any time without affecting what happened before. If you publish a review, your first name, surname initial, rating and comment will be shown publicly; you publish it with your consent (Art. 6(1)(a) GDPR) and can edit or delete it at any time.`],
     ['4. Recipients', `We do not share your data with third parties unless required by law. We use providers that process it on our behalf: Supabase (database and authentication), the website hosting service and the service that sends notification emails to the owner. They may be located outside the European Economic Area, with the safeguards required by law.`],
@@ -2279,14 +2493,14 @@ en: {
 },
 sv: {
   legal: { title: 'Juridisk information', updated: 'Senast uppdaterad: december 2026', sections: [
-    ['Webbplatsens ansvarig', `{owner} (organisations-/skattenummer: {nif}). Adress: {address}. Kontakt: {email} · {phone}. Webbplatsen tillhör JustBreatheNerja, yogaklasser i Nerja (Málaga, Spanien).`],
+    ['Webbplatsens ansvarig', `{owner}. Adress: {address}. Kontakt: {email} · {phone}. Webbplatsen tillhör JustBreatheNerja, yogaklasser i Nerja (Málaga, Spanien).`],
     ['Syfte', `Webbplatsen ger information om klasserna och gör det möjligt att boka pass och köpa klippkort. Genom att använda sidan godkänner du denna information.`],
     ['Immateriella rättigheter', `Texter, bilder, design och kod tillhör ansvarig eller används med licens. De får inte kopieras eller spridas utan tillstånd.`],
     ['Betalningar', `Webbplatsen hanterar inga betalningar. Betalning sker via banköverföring, Bizum eller kontant direkt till ansvarig, som bekräftar varje betalning manuellt.`],
     ['Hälsa och ansvar', `Den personliga planen och rekommendationerna är vägledande och ersätter inte medicinsk rådgivning. Har du skador eller hälsoproblem bör du rådfråga sjukvårdspersonal innan du tränar och berätta för oss så att vi kan anpassa passet. Ansvarig ansvarar inte för tekniska avbrott eller felaktig användning av webbplatsen.`],
     ['Lagstiftning', `Spansk lag gäller. Tvister avgörs av de domstolar som är behöriga enligt gällande regler.`] ] },
   privacy: { title: 'Integritetspolicy', updated: 'Senast uppdaterad: december 2026', sections: [
-    ['1. Personuppgiftsansvarig', `{owner} (nummer: {nif}), adress: {address}. Kontakt: {email} · {phone}.`],
+    ['1. Personuppgiftsansvarig', `{owner}, adress: {address}. Kontakt: {email} · {phone}.`],
     ['2. Vilka uppgifter vi behandlar', `Namn, telefon, e-post och lösenord (hanteras säkert av inloggningssystemet); dina bokningar, klippkort och betalningar (metod, belopp och status; vi sparar varken kortuppgifter eller ditt bankkonto); samt, om du väljer att lämna dem, din kroppsprofil (ålder, nivå, vikt, längd, mål och besvär) och de anteckningar du skriver vid bokning.`],
     ['3. Ändamål och rättslig grund', `Att hantera ditt konto, dina bokningar, klippkort och betalningar och att kontakta dig om dem (fullgörande av avtal, art. 6.1 b GDPR). Hälsouppgifter används endast för att anpassa passen och behandlas med ditt uttryckliga samtycke (art. 9.2 a GDPR), som du när som helst kan dra tillbaka utan att det påverkar det som skett tidigare. Om du publicerar ett omdöme visas ditt förnamn, efternamnets initial, ditt betyg och din kommentar offentligt; du publicerar det med ditt samtycke (art. 6.1 a GDPR) och kan redigera eller radera det när som helst.`],
     ['4. Mottagare', `Vi lämnar inte ut dina uppgifter till tredje part om vi inte är skyldiga enligt lag. Vi använder leverantörer som behandlar uppgifterna för vår räkning: Supabase (databas och inloggning), webbhotellet och tjänsten som skickar aviseringsmejl till ansvarig. De kan finnas utanför EES, med de skyddsåtgärder som lagen kräver.`],
@@ -2300,7 +2514,11 @@ let legalDoc = null;
 function renderLegal() {
   if (!legalDoc) return;
   const d = (LEGAL_DOCS[currentLang] || LEGAL_DOCS.es)[legalDoc];
-  const fill = h => h.replace(/\{(\w+)\}/g, (_, k) => escapeHtml(LEGAL[k] ?? ''));
+  const fill = h => h.replace(/\{(\w+)\}/g, (_, k) => {
+    const val = LEGAL[k];
+    if (val && typeof val === 'object') return escapeHtml(val[currentLang] || val.es || '');
+    return escapeHtml(val ?? '');
+  });
   document.getElementById('legal-title').textContent = d.title;
   document.getElementById('legal-body').innerHTML = d.sections.map(([h, t]) =>
     `<section><h4 class="font-serif font-bold text-base text-charcoal-900 mb-1">${escapeHtml(h)}</h4><p>${fill(t)}</p></section>`).join('')
@@ -2349,7 +2567,7 @@ function updateHeaderAuthState() {
   const label = u ? (isAdminUser(u) ? 'Admin' : `${T('nav_hello')} ${u.name.split(' ')[0]}`) : T('nav_area');
   const n = document.getElementById('nav-auth-text'); const m = document.getElementById('mobile-auth-text');
   if (n) n.textContent = label; if (m) m.textContent = label;
-  const bw = document.getElementById('notif-wrap'); if (bw) bw.classList.toggle('hidden', !u || isAdminUser(u));
+  const bw = document.getElementById('notif-wrap'); if (bw) bw.classList.toggle('hidden', !u);
   renderReviews();
 }
 
