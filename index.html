@@ -1227,7 +1227,20 @@ async function purchasePass(passType, method, name, phone) {
       return showToast(T('t_error') + error.message);
     }
     const row = Array.isArray(data) ? data[0] : data;
-    showPaymentModal({ method, amount: Number(row?.amount ?? PRICES[passType]), concept: `Bono ${passType} #${row?.order_id ?? ''} - ${name}`, pass: true });
+    const passAmount = Number(row?.amount ?? PRICES[passType]);
+    const passLabel = passType === 'chair' ? 'Bono Chair Yoga (10 clases) — 80€' : 'Bono 10 Clases — 100€';
+    fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'bono',
+        nombre: name,
+        telefono: phone,
+        detalle: passLabel,
+        metodo_pago: P(method) || method
+      })
+    }).catch(() => {});
+    showPaymentModal({ method, amount: passAmount, concept: `Bono ${passType} #${row?.order_id ?? ''} - ${name}`, pass: true });
     showToast(P('ordered'));
     await refreshPassesFromSupabase();
   } catch (e) { showToast(T('t_error') + (e?.message || '')); }
@@ -1866,6 +1879,20 @@ async function submitBooking(event) {
   }
   if (!result) return;
 
+  fetch('/api/notify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      tipo: 'reserva',
+      nombre: name,
+      telefono: phone,
+      detalle: `${classLabel} (${planLabel})`,
+      fecha: `${fmtDate(chosenDate)} · ${chosenTime}`,
+      metodo_pago: usingPass ? 'Bono' : (P(method) || method),
+      notas: notes || ''
+    })
+  }).catch(() => {});
+
   showToast(T('t_booked'));
   document.getElementById('book-notes').value = '';
   if (usingPass) await refreshPassesFromSupabase();
@@ -2447,9 +2474,9 @@ function initReviews() {
 const LEGAL = {
   owner: 'Christina Wilhelmina Maria van Dreumel',
   address: {
-    es: 'Frente Calle Hibiscos 8, donde hay una máquina ATM verde y negra, Nerja (Málaga)',
-    en: 'Opposite Calle Hibiscos 8, where there is a green and black ATM machine, Nerja (Málaga)',
-    sv: 'Mittemot Calle Hibiscos 8, där det finns en grön och svart bankomat (ATM), Nerja (Málaga)'
+    es: 'Calle Hibiscos (frente al nº 8), 29780 Nerja (Málaga), España',
+    en: 'Calle Hibiscos (opposite No. 8), 29780 Nerja (Málaga), Spain',
+    sv: 'Calle Hibiscos (mittemot nr 8), 29780 Nerja (Málaga), Spanien'
   },
   email: 'love_krista_love@hotmail.com',
   phone: '+34 642 433 686'
